@@ -1,0 +1,44 @@
+import streamlit as st
+from utils.generator import generate_document
+
+st.set_page_config(
+    page_title="Document Generator",
+    page_icon="📄",
+    layout="centered"
+)
+
+st.title("📄 Document Generator")
+
+with st.form("document_form"):
+
+    nama = st.text_input("Nama")
+
+    jabatan = st.text_input("Jabatan")
+
+    perusahaan = st.text_input("Perusahaan")
+
+    tanggal = st.date_input("Tanggal")
+
+    submit = st.form_submit_button("Generate Document")
+
+if submit:
+
+    context = {
+        "nama": nama,
+        "jabatan": jabatan,
+        "perusahaan": perusahaan,
+        "tanggal": str(tanggal)
+    }
+
+    output = generate_document(context)
+
+    with open(output, "rb") as file:
+
+        st.success("Dokumen berhasil dibuat!")
+
+        st.download_button(
+            label="📥 Download Word",
+            data=file,
+            file_name="Surat.docx",
+            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        )
